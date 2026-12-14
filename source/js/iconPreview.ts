@@ -21,7 +21,7 @@ class IconPreview implements iconPreviewInterface {
 
     private updatePreview(iconName: string|null): void {
         if (!iconName) {
-            this.previewElement.innerHTML = '';
+            this.previewElement.replaceChildren();
             this.noIconText.style.display = 'block';
             this.clearButton.style.display = 'none';
             return;
@@ -29,12 +29,19 @@ class IconPreview implements iconPreviewInterface {
 
         this.clearButton.style.display = 'flex';
         this.noIconText.style.display = 'none';
-        this.previewElement.innerHTML = this.getHtml(iconName);
+        this.previewElement.replaceChildren(...this.getElements(iconName));
     }
 
-    private getHtml(iconName: string): string {
-        return `<span class="acf-icon-field__preview-icon material-symbols material-symbols-rounded material-symbols-sharp material-symbols-outlined">${iconName}</span>
-        <span class="acf-icon-field__preview-icon-name">${iconName}</span>`;
+    private getElements(iconName: string): HTMLElement[] {
+        const icon = document.createElement('span');
+        icon.className = 'acf-icon-field__preview-icon material-symbols material-symbols-rounded material-symbols-sharp material-symbols-outlined';
+        icon.textContent = iconName;
+
+        const name = document.createElement('span');
+        name.className = 'acf-icon-field__preview-icon-name';
+        name.textContent = iconName;
+
+        return [icon, name];
     }
 }
 
