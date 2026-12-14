@@ -67,4 +67,19 @@ describe('IconPreview', () => {
         expect(noIcon.style.display).toBe('block');
         expect(clear.style.display).toBe('none');
     });
+
+    it('should render the icon name as text, not HTML', () => {
+        const preview = document.createElement('div');
+        const hidden = document.createElement('input');
+        hidden.value = '<img src=x onerror="alert(1)">';
+        const clear = document.createElement('button');
+        const noIcon = document.createElement('div');
+
+        const iconPreview = new IconPreview(preview, hidden, clear, noIcon);
+        iconPreview.init();
+
+        expect(preview.querySelector('img')).toBeNull();
+        expect(preview.querySelector('.acf-icon-field__preview-icon')?.textContent).toBe(hidden.value);
+        expect(preview.querySelector('.acf-icon-field__preview-icon-name')?.textContent).toBe(hidden.value);
+    });
 });
